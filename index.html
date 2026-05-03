@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoteGuide India — Your interactive guide to understanding Indian elections. Learn how to vote, explore the election timeline, and get answers to your questions.">
+  <title>VoteGuide India — Interactive Election Guide 🇮🇳</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="flag">🇮🇳</span>
+      <span>VoteGuide India</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active" data-en="Home" data-hi="होम">Home</a></li>
+      <li><a href="#timeline" data-en="Timeline" data-hi="समयरेखा">Timeline</a></li>
+      <li><a href="#howtovote" data-en="How to Vote" data-hi="वोट कैसे करें">How to Vote</a></li>
+      <li><a href="#myths" data-en="Myths vs Facts" data-hi="मिथक बनाम तथ्य">Myths vs Facts</a></li>
+      <li><a href="#assistant" data-en="Assistant" data-hi="सहायक">Assistant</a></li>
+      <li><a href="#faq" data-en="FAQ" data-hi="सवाल-जवाब">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">🇮🇳 हिंदी</button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🗳️ <span data-en="AI-Powered Civic Assistant" data-hi="AI-संचालित नागरिक सहायक">AI-Powered Civic Assistant</span></div>
+      <h1>
+        <span data-en="Understand India's" data-hi="भारत के चुनाव">Understand India's</span><br>
+        <span class="gradient" data-en="Elections in Minutes" data-hi="मिनटों में समझें">Elections in Minutes</span>
+      </h1>
+      <p data-en="Your interactive guide to the Indian election process. From voter registration to government formation — simplified, visual, and personalized."
+         data-hi="भारतीय चुनाव प्रक्रिया के लिए आपकी इंटरैक्टिव गाइड। मतदाता पंजीकरण से सरकार गठन तक — सरल, दृश्य और व्यक्तिगत।">
+        Your interactive guide to the Indian election process. From voter registration to government formation — simplified, visual, and personalized.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><h3>969M+</h3><p data-en="Registered Voters" data-hi="पंजीकृत मतदाता">Registered Voters</p></div>
+        <div class="stat"><h3>543</h3><p data-en="Lok Sabha Seats" data-hi="लोकसभा सीटें">Lok Sabha Seats</p></div>
+        <div class="stat"><h3>28+8</h3><p data-en="States & UTs" data-hi="राज्य और केंद्र शासित">States & UTs</p></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#timeline" class="btn btn-primary" data-en="📊 Explore Timeline" data-hi="📊 समयरेखा देखें">📊 Explore Timeline</a>
+        <a href="#howtovote" class="btn btn-secondary" data-en="🗳️ How to Vote" data-hi="🗳️ वोट कैसे करें">🗳️ How to Vote</a>
+        <a href="#assistant" class="btn btn-secondary" data-en="💬 Ask Assistant" data-hi="💬 सहायक से पूछें">💬 Ask Assistant</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section class="section" id="timeline">
+    <div class="section-header">
+      <div class="tag" data-en="Election Lifecycle" data-hi="चुनाव जीवनचक्र">Election Lifecycle</div>
+      <h2 data-en="Interactive Election Timeline" data-hi="इंटरैक्टिव चुनाव समयरेखा">Interactive Election Timeline</h2>
+      <p data-en="Click on any stage to explore details. India's elections follow a structured 6-stage process managed by the ECI."
+         data-hi="विवरण जानने के लिए किसी भी चरण पर क्लिक करें। भारत के चुनाव ECI द्वारा प्रबंधित 6-चरणीय प्रक्रिया का पालन करते हैं।">
+        Click on any stage to explore details. India's elections follow a structured 6-stage process managed by the ECI.
+      </p>
+    </div>
+    <div class="timeline" id="timelineContainer"></div>
+  </section>
+
+  <!-- ===== HOW TO VOTE ===== -->
+  <section class="section" id="howtovote">
+    <div class="section-header">
+      <div class="tag" data-en="Step-by-Step Guide" data-hi="चरण-दर-चरण मार्गदर्शिका">Step-by-Step Guide</div>
+      <h2 data-en="How to Cast Your Vote" data-hi="अपना वोट कैसे डालें">How to Cast Your Vote</h2>
+      <p data-en="Follow these 6 simple steps on election day. It takes less than 5 minutes!"
+         data-hi="चुनाव के दिन इन 6 सरल चरणों का पालन करें। इसमें 5 मिनट से कम समय लगता है!">
+        Follow these 6 simple steps on election day. It takes less than 5 minutes!
+      </p>
+    </div>
+    <div class="stepper" id="stepperContainer"></div>
+  </section>
+
+  <!-- ===== PERSONALIZATION ===== -->
+  <section class="section" id="personalize">
+    <div class="section-header">
+      <div class="tag" data-en="Personalized For You" data-hi="आपके लिए व्यक्तिगत">Personalized For You</div>
+      <h2 data-en="What Describes You Best?" data-hi="आपका सबसे अच्छा वर्णन क्या है?">What Describes You Best?</h2>
+      <p data-en="Select your profile for a tailored guide."
+         data-hi="अनुकूलित मार्गदर्शिका के लिए अपनी प्रोफ़ाइल चुनें।">
+        Select your profile for a tailored guide.
+      </p>
+    </div>
+    <div class="persona-cards">
+      <div class="persona-card fade-in" onclick="selectPersona('first')">
+        <div class="icon">🌟</div>
+        <h3 data-en="First-Time Voter" data-hi="पहली बार मतदाता">First-Time Voter</h3>
+        <p data-en="New to elections? Get a complete beginner's guide." data-hi="चुनाव में नए हैं? पूरी शुरुआती गाइड प्राप्त करें।">New to elections? Get a complete beginner's guide.</p>
+      </div>
+      <div class="persona-card fade-in" onclick="selectPersona('noid')" style="transition-delay:0.1s">
+        <div class="icon">🪪</div>
+        <h3 data-en="Don't Have Voter ID" data-hi="वोटर ID नहीं है">Don't Have Voter ID</h3>
+        <p data-en="Learn how to register and get your EPIC card." data-hi="पंजीकरण और EPIC कार्ड प्राप्त करना सीखें।">Learn how to register and get your EPIC card.</p>
+      </div>
+      <div class="persona-card fade-in" onclick="selectPersona('experienced')" style="transition-delay:0.2s">
+        <div class="icon">🧠</div>
+        <h3 data-en="Experienced Voter" data-hi="अनुभवी मतदाता">Experienced Voter</h3>
+        <p data-en="Tips, updates, and advanced info for seasoned voters." data-hi="अनुभवी मतदाताओं के लिए टिप्स और अपडेट।">Tips, updates, and advanced info for seasoned voters.</p>
+      </div>
+    </div>
+    <div class="persona-result" id="personaResult">
+      <div id="personaContent"></div>
+    </div>
+  </section>
+
+  <!-- ===== MYTHS ===== -->
+  <section class="section" id="myths">
+    <div class="section-header">
+      <div class="tag" data-en="Busting Misconceptions" data-hi="भ्रांतियां दूर करें">Busting Misconceptions</div>
+      <h2 data-en="Myths vs Facts" data-hi="मिथक बनाम तथ्य">Myths vs Facts</h2>
+      <p data-en="Don't fall for misinformation. Here are common election myths debunked."
+         data-hi="गलत सूचना में न पड़ें। यहां सामान्य चुनावी मिथक हैं।">
+        Don't fall for misinformation. Here are common election myths debunked.
+      </p>
+    </div>
+    <div class="myths-grid" id="mythsGrid"></div>
+  </section>
+
+  <!-- ===== CHATBOT ===== -->
+  <section class="section chat-section" id="assistant">
+    <div class="section-header">
+      <div class="tag" data-en="Smart Assistant" data-hi="स्मार्ट सहायक">Smart Assistant</div>
+      <h2 data-en="Ask VoteGuide Anything" data-hi="VoteGuide से कुछ भी पूछें">Ask VoteGuide Anything</h2>
+      <p data-en="Have a question about Indian elections? Ask our AI assistant."
+         data-hi="भारतीय चुनावों के बारे में कोई प्रश्न है? हमारे AI सहायक से पूछें।">
+        Have a question about Indian elections? Ask our AI assistant.
+      </p>
+    </div>
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-status"></div>
+        <h3 data-en="VoteGuide Assistant" data-hi="VoteGuide सहायक">VoteGuide Assistant</h3>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">How do I vote?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">What is EVM?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">Election timeline</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">Am I eligible to vote?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">What is VVPAT?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">Myths about elections</button>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about elections..." autocomplete="off">
+        <button class="chat-send" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <div class="tag" data-en="Common Questions" data-hi="सामान्य प्रश्न">Common Questions</div>
+      <h2 data-en="Frequently Asked Questions" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>🇮🇳 VoteGuide India — <span data-en="An educational initiative to simplify Indian elections" data-hi="भारतीय चुनावों को सरल बनाने की एक शैक्षिक पहल">An educational initiative to simplify Indian elections</span></p>
+    <p style="margin-top:8px"><span data-en="Built with ❤️ for Indian Democracy" data-hi="भारतीय लोकतंत्र के लिए ❤️ से बनाया गया">Built with ❤️ for Indian Democracy</span> | <a href="https://eci.gov.in" target="_blank">Election Commission of India</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
